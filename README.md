@@ -220,3 +220,8 @@ This project was built over 2 days with incremental development.
 - React + Vite
 - ReactFlow for workflow canvas
 - Tailwind CSS styling
+
+## Executor Service
+- Workflow execution engine
+- Blockchain integrations (Sepolia, Solana)
+- Email notifications via Resend
