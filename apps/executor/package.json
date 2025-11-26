@@ -1,0 +1,29 @@
+{
+    "name": "executor",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "src/index.ts",
+    "scripts": {
+        "dev": "bun --watch src/index.ts",
+        "build": "tsc",
+        "start": "node dist/index.js"
+    },
+    "dependencies": {
+        "@n8n-clone/common": "workspace:*",
+        "@n8n-clone/db": "workspace:*",
+        "@solana/spl-token": "^0.4.14",
+        "@solana/web3.js": "^1.87.6",
+        "@uniswap/sdk-core": "^4.2.1",
+        "@uniswap/v3-sdk": "^3.11.0",
+        "bs58": "^6.0.0",
+        "dotenv": "^16.3.1",
+        "ethers": "^6.9.0",
+        "resend": "^6.5.2"
+    },
+    "devDependencies": {
+        "@types/bs58": "^5.0.0",
+        "@types/node": "^20.10.0",
+        "tsx": "^4.7.0",
+        "typescript": "^5.3.3"
+    }
+}

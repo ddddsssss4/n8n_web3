@@ -1,135 +1,209 @@
-# Turborepo starter
+# N8N Clone - Crypto Trading Workflow Automation Platform
 
-This Turborepo starter is maintained by the Turborepo core team.
+A workflow automation platform specialized for crypto trading on Ethereum Sepolia and Solana Devnet, built with a monorepo architecture.
 
-## Using this example
-
-Run the following command:
-
-```sh
-npx create-turbo@latest
-```
-
-## What's inside?
-
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
+## 🏗️ Architecture
 
 ```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
+n8n/
+├── apps/
+│   ├── client/          # React + Vite frontend
+│   ├── backend/         # Express API server
+│   └── executor/        # Workflow execution engine
+├── packages/
+│   ├── common/          # Shared Zod schemas & types
+│   └── db/              # Mongoose models & DB connection
 ```
 
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+## 🚀 Quick Start
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
+### Prerequisites
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
+- **Node.js** >= 18
+- **Bun** (package manager)
+- **MongoDB** running locally or remotely
+- Test wallets with funds on **Sepolia** and **Solana Devnet**
 
-### Develop
+### 1. Install Dependencies
 
-To develop all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
+```bash
+# Install all workspace dependencies
+bun install
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+### 2. Set Up Environment Variables
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+#### Backend (apps/backend/.env)
+```bash
+cp apps/backend/.env.example apps/backend/.env
 ```
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+Edit `apps/backend/.env`:
+```env
+MONGODB_URI=mongodb://localhost:27017/n8n-clone
+JWT_SECRET=your-256-bit-secret-key
+PORT=3000
+CORS_ORIGIN=http://localhost:5173
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+#### Executor (apps/executor/.env)
+```bash
+cp apps/executor/.env.example apps/executor/.env
 ```
 
-## Useful Links
+Edit `apps/executor/.env`:
+```env
+MONGODB_URI=mongodb://localhost:27017/n8n-clone
+SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/YOUR_API_KEY
+SOLANA_DEVNET_RPC_URL=https://api.devnet.solana.com
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+POLL_INTERVAL=10
+```
 
-Learn more about the power of Turborepo:
+### 3. Seed the Database
 
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+Run the node catalog seeder:
+
+```bash
+cd apps/backend
+npx tsx src/seed.ts
+```
+
+### 4. Start Services
+
+#### Terminal 1: Frontend
+```bash
+cd apps/client
+bun run dev
+# Runs on http://localhost:5173
+```
+
+#### Terminal 2: Backend
+```bash
+cd apps/backend
+bun run dev
+# Runs on http://localhost:3000
+```
+
+#### Terminal 3: Executor
+```bash
+cd apps/executor
+bun run dev
+# Polls every 10 seconds
+```
+
+## 📡 API Endpoints
+
+### Authentication
+
+**POST** `/signup`
+```json
+{
+  "username": "alice",
+  "password": "password123"
+}
+```
+
+**POST** `/signin`
+```json
+{
+  "username": "alice",
+  "password": "password123"
+}
+```
+Returns: `{ token, userId }`
+
+### Nodes (Protected)
+
+**GET** `/nodes`  
+Returns the catalog of available trigger and action nodes.
+
+### Workflows (Protected)
+
+**POST** `/workflows`  
+Create a new workflow.
+
+**GET** `/workflows`  
+Get all workflows for the authenticated user.
+
+**GET** `/workflows/:id`  
+Get a specific workflow.
+
+**PUT** `/workflows/:id`  
+Update a workflow (save graph).
+
+**DELETE** `/workflows/:id`  
+Delete a workflow.
+
+### Executions (Protected)
+
+**GET** `/executions?workflowId=xxx`  
+Get execution history for a workflow.
+
+**GET** `/executions/:id`  
+Get details of a specific execution.
+
+## 🔗 Blockchain Integration
+
+### Ethereum Sepolia
+
+Uses `ethers.js` v6 for blockchain interaction.  
+Testnet Faucet: https://sepoliafaucet.com/
+
+### Solana Devnet
+
+Uses `@solana/web3.js` for blockchain interaction.  
+Testnet Faucet: https://faucet.solana.com/
+
+## 🧪 Testing
+
+### 1. Test Backend API
+
+```bash
+# Signup
+curl -X POST http://localhost:3000/signup \\
+  -H "Content-Type: application/json" \\
+  -d '{"username":"test","password":"pass123"}'
+
+# Signin
+curl -X POST http://localhost:3000/signin \\
+  -H "Content-Type: application/json" \\
+  -d '{"username":"test","password":"pass123"}'
+
+# Get nodes (use token from signin)
+curl http://localhost:3000/nodes \\
+  -H "Authorization: Bearer <YOUR_TOKEN>"
+```
+
+### 2. Test Executor
+
+1. Create a workflow in the frontend
+2. Add a trigger (Timer or Price Monitor)
+3. Add an action (Sepolia Swap or Solana Swap)
+4. Save the workflow
+5. Check executor logs to see it being picked up and executed
+
+## 📦 Package Structure
+
+### `@n8n-clone/common`
+Shared Zod schemas for validation across all services.
+
+### `@n8n-clone/db`
+Mongoose models:
+- **User**: Authentication
+- **AvailableNode**: Node catalog
+- **Workflow**: User workflows (nodes + edges)
+- **Execution**: Execution history and logs
+
+## 🔐 Security Notes
+
+- **JWT Tokens**: Expire in 7 days
+- **Private Keys**: Stored in workflow credentials (encrypted in production)
+- **Testnet Only**: This implementation uses Sepolia and Devnet
+
+## 📝 License
+
+MIT
