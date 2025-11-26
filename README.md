@@ -211,3 +211,7 @@ MIT
 # Development Progress
 
 This project was built over 2 days with incremental development.
+## Backend Services
+- Express API
+- MongoDB Database
+- JWT Authentication
