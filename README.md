@@ -207,3 +207,7 @@ Mongoose models:
 ## 📝 License
 
 MIT
+
+# Development Progress
+
+This project was built over 2 days with incremental development.
