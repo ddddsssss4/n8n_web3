@@ -225,3 +225,8 @@ This project was built over 2 days with incremental development.
 - Workflow execution engine
 - Blockchain integrations (Sepolia, Solana)
 - Email notifications via Resend
+
+## Database
+- MongoDB with Mongoose
+- Workflow, Execution, User models
+- Active workflow filtering
