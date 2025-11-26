@@ -215,3 +215,8 @@ This project was built over 2 days with incremental development.
 - Express API
 - MongoDB Database
 - JWT Authentication
+
+## Frontend
+- React + Vite
+- ReactFlow for workflow canvas
+- Tailwind CSS styling
