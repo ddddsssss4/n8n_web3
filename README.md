@@ -250,3 +250,8 @@ This project was built over 2 days with incremental development.
 - Toggle workflows active/inactive
 - Executor only processes active workflows
 - Real-time status indicators
+
+## Email Integration
+- Resend API integration
+- Environment-based configuration
+- Execution engine email executor
