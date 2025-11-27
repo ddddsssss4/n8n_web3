@@ -230,3 +230,8 @@ This project was built over 2 days with incremental development.
 - MongoDB with Mongoose
 - Workflow, Execution, User models
 - Active workflow filtering
+
+## Features
+- Drag-and-drop workflow builder
+- Trigger nodes (Timer, Price alerts)
+- Action nodes (Swap, Email)
