@@ -235,3 +235,8 @@ This project was built over 2 days with incremental development.
 - Drag-and-drop workflow builder
 - Trigger nodes (Timer, Price alerts)
 - Action nodes (Swap, Email)
+
+## Monitoring
+- Executions page with status tracking
+- Real-time execution logs
+- Success/Failure indicators
