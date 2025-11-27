@@ -245,3 +245,8 @@ This project was built over 2 days with incremental development.
 - Built-in Ethereum wallet generation
 - Built-in Solana wallet generation
 - One-click copy for faucet integration
+
+## Active Workflow System
+- Toggle workflows active/inactive
+- Executor only processes active workflows
+- Real-time status indicators
