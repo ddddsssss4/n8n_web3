@@ -240,3 +240,8 @@ This project was built over 2 days with incremental development.
 - Executions page with status tracking
 - Real-time execution logs
 - Success/Failure indicators
+
+## Wallet Generation
+- Built-in Ethereum wallet generation
+- Built-in Solana wallet generation
+- One-click copy for faucet integration
