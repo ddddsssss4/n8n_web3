@@ -1,5 +1,11 @@
 # N8N Clone - Crypto Trading Workflow Automation Platform
 
+![Dashboard View](first.png)
+![Workflow Builder](second.png)
+![Node Configuration](third.png)
+![Execution History](fourth.png)
+![Add node](fifth.png)
+
 A workflow automation platform specialized for crypto trading on Ethereum Sepolia and Solana Devnet, built with a monorepo architecture.
 
 ## 🏗️ Architecture
